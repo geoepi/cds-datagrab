@@ -1,5 +1,7 @@
 # CDS availability and production update validation
 
+This report records the November 11 retrieval audit and the November 12 Atlas update. See the [production validation summary](production_validation_summary.md) for the current validated inventory through 2026-11-21.
+
 **Retrieval verification:** 2026-11-11
 **Production validation run:** `20261112T013707Z_portfolio`
 **Decision:** `UPDATE_READY`
