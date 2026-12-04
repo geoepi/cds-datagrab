@@ -4,26 +4,30 @@ This document records the latest validated production portfolio. Configured futu
 
 ## Validated portfolio production
 
-The latest successful Atlas portfolio run is `20261112T013707Z_portfolio`, requested through **2026-11-03**. Its manifest is `/project/disease_ecology/cds-datagrab-output/runs/production/_portfolio/20261112T013707Z_portfolio/portfolio_manifest.json` and records `status: success`. The run used source and installed-package commit `9a07372acec9c69d6f34859ff96ace866c25d633`.
+Atlas portfolio run `20261204T170024Z_portfolio` completed on 2026-12-04 and validated coverage through **2026-11-21**. The manifest at `/project/disease_ecology/cds-datagrab-output/runs/production/_portfolio/20261204T170024Z_portfolio/portfolio_manifest.json` records `status: success` and `common_daily_end: 2026-11-21`. The checkout and installed package both used commit `a6f2ec6c7742f5b2d79cce589ff207f60966f988`.
 
 | Measure | Validated result |
 |---|---:|
 | ERA5-Land products | 8 |
 | Standalone products | 4 |
 | Portfolio products | 12 |
-| Daily observations per product | 1,768 |
-| Total daily observations | 21,216 |
-| Latest validated daily observation | 2026-11-03 |
-| Complete ISO weeks per product | 252 |
-| Latest complete ISO week | 2026-W44 (ends 2026-11-01) |
-| Products passed daily, weekly, sidecar, geometry, and portfolio validation | 12 |
+| Validated daily coverage | 2022-01-01 through 2026-11-21 |
+| Daily observations per product | 1,786 |
+| Total daily observations | 21,432 |
+| Complete ISO weeks per product | 254 |
+| Total weekly outputs | 3,048 |
+| Complete ISO-week coverage | 2022-W01 through 2026-W46 (ends 2026-11-15) |
+| Missing daily or weekly outputs | 0 |
+| Products that passed daily, weekly, sidecar, geometry, and portfolio validation | 12 |
 | Configured hard horizon | 2022-01-01 through 2026-12-31 |
 
-All five CDS source workflows have retrieval evidence through 2026-11-03. The shared ERA5-Land source was verified through 2026-11-05 with all eight configured variables. Production configuration `temporal.observed_end` is now 2026-11-03 for all five source workflows; dates after that endpoint remain unvalidated.
+All five source workflows delivered valid observations through 2026-11-21. The update added 18 daily and two weekly TIFFs per product, for 216 daily and 24 weekly TIFFs in total. The cumulative aggregation included W45, which began before the incremental daily window, and W46. Aggregation excluded incomplete week W47. The update reused the November 3 inventory, and the child manifests recorded zero TIFF replacements.
 
-Relative to the validated 2026-10-01 inventory (1,735 daily and 247 weekly outputs per product), the completed update added 33 daily observations and 5 weekly outputs per product (396 daily and 60 weekly outputs total). Four full incremental ISO weeks, W41–W44, were planned; W40 is the additional boundary-week output. Final coverage is 252 complete weeks per product through W44. Existing valid outputs were reused, no overwrite or historical rebuild was performed, and historical TIFFs remained unchanged.
+The first attempt, `20261204T164058Z_portfolio`, was cancelled when the ERA5-Land worker exited while CDS was still processing its request. The four standalone source jobs finished successfully. Retrieval job `21422137` validated the archive from the original CDS request, and the recovery portfolio reused that archive and the completed standalone outputs.
 
-The portfolio dependency chain completed: five source jobs (`21203198`–`21203202`), five aggregation jobs (`21203203`–`21203207`), and validator `21203208`. All 11 jobs completed with exit code 0; the portfolio validator reported success. The source jobs reused existing verified artifacts where present. CHIME's read-only `cds-datagrab` status adapter reports the portfolio as current through 2026-11-03.
+The five recovery source jobs (`21422142`, `21422143`, `21422144`, `21422146`, `21422147`), five aggregation jobs (`21422148`–`21422152`), and validator `21422153` all completed with exit code 0. The validator confirmed daily geometry, spatial coverage, value ranges, daily and weekly sidecars, weekly outputs, and synchronized coverage for all 12 products.
+
+The 240 new TIFFs and their 240 sidecars have group `proj-disease_ecology` and mode `0640`. An access audit confirmed project-group directory traversal and identical checksums before and after the group correction.
 
 ## Portfolio orchestration status
 
